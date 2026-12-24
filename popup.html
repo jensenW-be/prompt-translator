@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="pt-popup-html">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Prompt Translator 设置</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="pt-popup">
+  <main class="pt-card">
+    <header class="pt-header">
+      <div class="pt-brand">
+        <span class="pt-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 7h10"></path>
+            <path d="M4 12h16"></path>
+            <path d="M4 17h7"></path>
+            <path d="m17 14 3 3-3 3"></path>
+          </svg>
+        </span>
+        <div>
+          <h1 class="pt-title">Prompt Translator</h1>
+          <p class="pt-subtitle">本地提示词结构化工具</p>
+        </div>
+      </div>
+      <span id="pt-state-badge" class="pt-badge" data-state="on">已启用</span>
+    </header>
+
+    <form id="pt-settings-form" class="pt-form" aria-labelledby="pt-form-title">
+      <h2 id="pt-form-title" class="pt-visually-hidden">转换设置</h2>
+
+      <div class="pt-switch-row">
+        <div class="pt-switch-text">
+          <label for="pt-enabled" class="pt-label">启用页面按钮</label>
+          <span id="pt-enabled-hint" class="pt-hint">在对话框旁显示“转换”与“撤销”</span>
+        </div>
+        <input
+          id="pt-enabled"
+          name="enabled"
+          type="checkbox"
+          role="switch"
+          switch
+          checked
+          aria-describedby="pt-enabled-hint"
+          class="pt-switch"
+        >
+      </div>
+
+      <fieldset id="pt-lang-fieldset" class="pt-fieldset">
+        <legend class="pt-legend">输出语言</legend>
+        <div class="pt-segmented" data-cols="3">
+          <input id="pt-lang-zh" type="radio" name="language" value="zh" class="pt-visually-hidden" checked>
+          <label for="pt-lang-zh" class="pt-seg-option">中文</label>
+
+          <input id="pt-lang-en" type="radio" name="language" value="en" class="pt-visually-hidden">
+          <label for="pt-lang-en" class="pt-seg-option">英文</label>
+
+          <input id="pt-lang-bilingual" type="radio" name="language" value="bilingual" class="pt-visually-hidden">
+          <label for="pt-lang-bilingual" class="pt-seg-option">双语</label>
+        </div>
+      </fieldset>
+
+      <fieldset id="pt-detail-fieldset" class="pt-fieldset">
+        <legend class="pt-legend">详细程度</legend>
+        <div class="pt-segmented" data-cols="3">
+          <input id="pt-detail-brief" type="radio" name="detailLevel" value="brief" class="pt-visually-hidden">
+          <label for="pt-detail-brief" class="pt-seg-option">简洁</label>
+
+          <input id="pt-detail-standard" type="radio" name="detailLevel" value="standard" class="pt-visually-hidden" checked>
+          <label for="pt-detail-standard" class="pt-seg-option">标准</label>
+
+          <input id="pt-detail-detailed" type="radio" name="detailLevel" value="detailed" class="pt-visually-hidden">
+          <label for="pt-detail-detailed" class="pt-seg-option">详细</label>
+        </div>
+      </fieldset>
+    </form>
+
+    <footer class="pt-footer">
+      <span class="pt-footer-note">支持 chatgpt.com / gemini.google.com · 离线可用</span>
+      <span id="pt-save-status" class="pt-save-status" role="status" aria-live="polite"></span>
+    </footer>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>

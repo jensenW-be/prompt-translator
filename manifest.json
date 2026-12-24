@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Prompt Translator",
+  "version": "1.1.0",
+  "description": "将普通语言请求在本地转换为结构化 AI 提示词，支持 ChatGPT 与 Gemini，离线可用、无需 API Key。",
+  "permissions": [
+    "storage"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Prompt Translator"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://gemini.google.com/*"
+      ],
+      "js": [
+        "core.js",
+        "content.js"
+      ],
+      "css": [
+        "styles.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
